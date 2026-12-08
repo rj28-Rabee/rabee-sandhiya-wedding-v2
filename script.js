@@ -1,0 +1,10 @@
+(()=>{
+const intro=document.getElementById('intro'),main=document.getElementById('mainContent'),header=document.getElementById('siteHeader');
+let opened=false;
+function openInvite(){if(opened)return;opened=true;intro.classList.add('opening');setTimeout(()=>{intro.classList.add('dismiss');setTimeout(()=>{intro.style.display='none';main.classList.remove('locked');header.classList.add('reveal');document.querySelectorAll('main section').forEach(s=>s.classList.add('reveal'));if('IntersectionObserver'in window){const io=new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('visible');io.unobserve(e.target)}}),{threshold:.12});document.querySelectorAll('main section,.site-header').forEach(el=>io.observe(el));}else document.querySelectorAll('.reveal').forEach(el=>el.classList.add('visible'));window.scrollTo({top:0,behavior:'smooth'});countdown();},650)},850)}
+document.getElementById('openInvite').addEventListener('click',openInvite);document.getElementById('openButton').addEventListener('click',openInvite);
+const target=new Date('2027-01-28T10:15:00+05:30').getTime();
+function countdown(){const now=Date.now(),diff=Math.max(0,target-now);const vals={days:Math.floor(diff/86400000),hours:Math.floor(diff%86400000/3600000),minutes:Math.floor(diff%3600000/60000),seconds:Math.floor(diff%60000/1000)};Object.entries(vals).forEach(([id,v])=>{const el=document.getElementById(id);if(el)el.textContent=String(v).padStart(2,'0')});if(diff===0){document.querySelector('.countdown-section h2').textContent='Today is the day!';}}
+setInterval(countdown,1000);
+const toggle=document.getElementById('menuToggle'),nav=document.querySelector('.site-header nav');toggle.addEventListener('click',()=>{const show=nav.classList.toggle('show');toggle.setAttribute('aria-expanded',String(show))});nav.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>nav.classList.remove('show')));
+})();
